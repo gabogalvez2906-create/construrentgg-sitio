@@ -1,0 +1,12 @@
+name: Avisar a buscadores
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 120
+          curl -sS --max-time 30 -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d '{"host":"construrentgg.com","key":"0bf820e353354fe94c86c6826ce73c50","keyLocation":"https://construrentgg.com/0bf820e353354fe94c86c6826ce73c50.txt","urlList":["https://construrentgg.com/","https://construrentgg.com/andamios/renta/","https://construrentgg.com/andamios/venta/","https://construrentgg.com/equipos/bailarina/","https://construrentgg.com/equipos/bomba-sumergible/","https://construrentgg.com/equipos/concretera/","https://construrentgg.com/equipos/cortadora-de-concreto/","https://construrentgg.com/equipos/generador-electrico/","https://construrentgg.com/equipos/helicoptero-alisador/","https://construrentgg.com/equipos/kit-de-oxicorte/","https://construrentgg.com/equipos/mini-cargador/","https://construrentgg.com/equipos/retroexcavadora/","https://construrentgg.com/equipos/rodo-vibrador/","https://construrentgg.com/equipos/rotomartillo/","https://construrentgg.com/equipos/vibrador-de-concreto/","https://construrentgg.com/guias/calcular-concreto/","https://construrentgg.com/guias/como-rentar-maquinaria/","https://construrentgg.com/guias/cuantos-andamios-necesito/","https://construrentgg.com/guias/maquinaria-por-etapa-de-obra/","https://construrentgg.com/guias/rentar-o-comprar-andamios/","https://construrentgg.com/guias/retroexcavadora-o-mini-cargador/"]}' || true
